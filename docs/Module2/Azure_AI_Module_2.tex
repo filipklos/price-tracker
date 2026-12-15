@@ -38,8 +38,8 @@
 
 % EDIT THE FIELDS BELOW.
 \title[Azure AI -- Module 2]{Microsoft Azure AI -- Module 2}
-\subtitle{Microsoft Azure AI -- Addressing Challenges \\ Presentation topic / project title}
-\author[Student / team]{Student name(s) / Team name}
+\subtitle{Microsoft Azure AI -- Addressing Challenges \\ AI translator}
+\author[Student / team]{Filip Kłos, Szymon Kaczmarek, Krzysztof Szczepaniak, Jakub Rybczyński, Dorian Koehler}
 \institute[SUT]{Faculty of Applied Mathematics\\Silesian University of Technology}
 \date{\today}
 
@@ -53,37 +53,48 @@
 \section{Introduction}
 \begin{frame}{AI challenge and objective}
 \begin{itemize}
-\item Describe the selected AI challenge and its real-world context.
-\item Identify the intended users and expected outcome.
-\item Explain why Azure AI is suitable for the challenge.
-\item State what the demonstration will establish.
+\item \textbf{Challenge:} language barriers in everyday communication, study, work, and access to information.
+\item \textbf{Intended users:} anyone who needs to quickly translate text between languages, e.g.\ students, employees, and travelers.
+\item \textbf{Expected outcome:} a simple web application that returns a translation of the entered text in the chosen target language.
+\item \textbf{Why Azure AI:} a ready-to-use, managed translation service accessible through a REST API, so no custom model training or infrastructure is needed.
+\item \textbf{The demonstration will establish} that the application works end to end: user input $\rightarrow$ frontend $\rightarrow$ backend $\rightarrow$ Azure service $\rightarrow$ translated text.
 \end{itemize}
 \end{frame}
 \section{Background}
 \begin{frame}{Relevant AI concepts}
 \begin{itemize}
-\item Define the core AI concepts underlying the challenge.
-\item Identify the Azure AI service or services under consideration.
-\item Explain the inputs and outputs expected from the solution.
-\item Present the principal technical constraints.
+\item \textbf{Machine translation (MT):} automatic translation of text from a source language into a target language.
+\item \textbf{Neural machine translation (NMT):} deep neural networks that translate whole sentences in context, producing more fluent output than word-by-word methods.
+\item \textbf{Azure service:} Azure AI Translator, a cloud-based NMT service available through a REST API.
+\item \textbf{Inputs:} text to translate, target language (and optionally the source language, which can be auto-detected).
+\item \textbf{Outputs:} translated text, plus the detected source language and a confidence score.
+\item \textbf{Constraints:} limits on request size and character quotas, dependence on network connectivity, and varying quality across language pairs.
 \end{itemize}
 \end{frame}
 \section{Solution}
 \begin{frame}{Proposed Azure AI solution}
 \begin{itemize}
-\item Describe the selected Azure AI service and why it was chosen.
-\item Outline the solution workflow from input to output.
-\item Identify any required Azure resources and permissions.
-\item Explain relevant privacy, security, and cost considerations.
+\item \textbf{Service choice:} Azure AI Translator, because it covers the whole task (translation and language detection) out of the box.
+\item \textbf{Three components:}
+\begin{itemize}
+	\item \emph{Frontend} -- user interface: text input, language selection, display of the result.
+	\item \emph{Backend} -- API that validates requests and calls the Azure service.
+	\item \emph{Azure service} -- Translator resource performing the translation.
+\end{itemize}
+\item \textbf{Workflow:} user enters text $\rightarrow$ frontend sends it to the backend $\rightarrow$ backend calls Azure Translator $\rightarrow$ response returned to the frontend and displayed.
+\item \textbf{Resources and permissions:} an Azure subscription, a resource group, and a Translator resource with its key, endpoint, and region.
+\item \textbf{Privacy, security, cost:} the key stays on the backend only (never in the browser); data is sent over HTTPS; usage is billed per translated character, with a free tier suitable for a demo.
 \end{itemize}
 \end{frame}
 \section{Implementation}
 \begin{frame}{Building a simple solution}
 \begin{itemize}
-\item Show how the Azure AI environment was prepared.
-\item Explain the main configuration and implementation steps.
-\item Present at least one representative input.
-\item Show the generated output and how it was obtained.
+\item \textbf{Environment:} created a resource group and a Translator resource in the Azure portal; obtained the key, endpoint, and region.
+\item \textbf{Configuration:} the credentials are stored in backend environment variables rather than in the source code.
+\item \textbf{Backend:} exposes an endpoint that accepts the text and target language, forwards the request to Azure Translator with the key and region in the request headers, and returns the translation.
+\item \textbf{Frontend:} a form with a text field and a language selector; it calls the backend and shows the translated text.
+\item \textbf{Representative input:} ``Good morning, how can I help you?'' translated from English into the chosen target language.
+\item \textbf{Output:} the translated sentence returned by the service and displayed in the UI (see next slide).
 \end{itemize}
 \end{frame}
 \begin{frame}{Evidence and demonstration}
@@ -117,7 +128,8 @@
 \begin{thebibliography}{9}
 \bibitem{azure} Microsoft Learn, \emph{Microsoft Azure documentation}, \url{https://learn.microsoft.com/en-us/azure/}.
 \bibitem{ai} Microsoft Learn, \emph{Azure AI services documentation}, \url{https://learn.microsoft.com/en-us/azure/ai-services/}.
-\bibitem{other} Add the sources actually used in the presentation and project.
+\bibitem{translator} Microsoft Learn, \emph{Azure AI Translator documentation}, \url{https://learn.microsoft.com/en-us/azure/ai-services/translator/}.
+\bibitem{other} Add any other sources actually used in the presentation and project.
 \end{thebibliography}
 \end{frame}
 \begin{frame}{Questions and discussion}
