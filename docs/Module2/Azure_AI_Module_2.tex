@@ -261,14 +261,72 @@
 		\end{column}
 	\end{columns}
 \end{frame}
+\section{Testing}
+\begin{frame}{Application tests: summary}
+	\begin{itemize}
+		\item \textbf{Type of tests:} usability and functional tests of the application, performed manually through the user interface.
+		\item \textbf{Translation:} the translation function works and the results are correct; no major irregularities were found.
+		\item \textbf{Error handling:} with an empty text field, or with no connection, the user is correctly informed about the problem.
+		\item \textbf{Finding:} when the Azure Translator key is missing, the application shows an overly detailed error message.
+		\item \textbf{Responsiveness:} the interface is responsive and adapts to mobile devices.
+	\end{itemize}
+\end{frame}
+\begin{frame}{Test 1: translation works correctly}
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/20.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/21.png}
+	
+	\vspace{0.2cm}
+	\small Initial state of the application and the result for the input ``cześć'' (Polish $\rightarrow$ English): ``Hello''. \textbf{Result: passed.}
+\end{frame}
+\begin{frame}{Test 2: empty text field}
+	\centering
+	\includegraphics[width=0.75\textwidth,height=0.62\textheight,keepaspectratio]{img/22.png}
+	
+	\vspace{0.2cm}
+	\small Pressing ``Translate'' with no text shows a clear message (``Wpisz tekst do przetłumaczenia.'') and no request is sent. \textbf{Result: passed.} A missing connection to the service is likewise reported to the user.
+\end{frame}
+\begin{frame}{Test 3: missing key -- error too detailed}
+	\begin{columns}[T]
+		\begin{column}{0.58\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{img/23.png}
+		\end{column}
+		\begin{column}{0.40\textwidth}
+			\small
+			\begin{itemize}
+				\item With no \texttt{AzureTranslator:Key} configured, the UI displays the full exception with stack trace, internal file paths, and request headers.
+				\item \textbf{Result: defect found.} This is a security and usability problem: it reveals implementation details to the user.
+				\item \textbf{Fix:} return a short, generic message to the client, log the details only on the server, and disable the developer exception page outside development.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+\begin{frame}{Test 4: responsiveness (mobile view)}
+	\begin{columns}[T]
+		\begin{column}{0.36\textwidth}
+			\centering
+			\includegraphics[height=0.70\textheight]{img/24.png}
+		\end{column}
+		\begin{column}{0.62\textwidth}
+			\small
+			\begin{itemize}
+				\item On a narrow screen the layout changes: the original text and the translation boxes are stacked vertically.
+				\item The language selectors, the swap button, and the ``Translate'' button remain fully usable.
+				\item \textbf{Result: passed.} The application is responsive and adapted to mobile devices.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
 \section{Results}
 \begin{frame}{Evaluation of the AI solution}
+	\small
 	\begin{itemize}
-		\item \textbf{Goal achieved:} the full chain frontend $\rightarrow$ backend $\rightarrow$ Azure Translator works; test phrases were translated correctly, including a colloquial one.
+		\item \textbf{Goal achieved:} the full chain frontend $\rightarrow$ backend $\rightarrow$ Azure Translator works; usability tests showed correct translations, correct handling of an empty field or a lost connection, and a responsive UI.
 		\item \textbf{Strengths:} very quick to build, no model training, auto-detection of the source language, translations returned in about 0.3--0.55 s, free tier sufficient for the demo, and monitoring in place.
-		\item \textbf{Limitations:} requires an Internet connection, the free tier has a monthly quota (2M characters), and only short phrases were tested.
+		\item \textbf{Limitations:} requires an Internet connection, the free tier has a monthly quota (2M characters), only short phrases were tested, and the tests found that a missing key exposes an overly detailed error to the user.
 		\item \textbf{Risks:} machine translation may be inaccurate for slang, idioms or specialised terms, so it should not be used for critical content without human review; the entered text is sent to a cloud service, so confidential data needs care.
-		\item \textbf{Improvements:} keep the key in Azure Key Vault, host the backend and frontend on Azure (e.g.\ App Service), add language auto-detection in the UI, translation history, and document translation.
+		\item \textbf{Improvements:} show only a generic error message to the user (details in server logs only), keep the key in Azure Key Vault, host the backend and frontend on Azure (e.g.\ App Service), add language auto-detection in the UI, translation history, and document translation.
 	\end{itemize}
 \end{frame}
 \section{Conclusions and sources}
