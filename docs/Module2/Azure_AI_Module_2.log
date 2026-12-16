@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.12)  15 DEC 2026 13:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.12)  16 DEC 2026 20:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1060,18 +1060,143 @@ thkerncmss.
 
 ] [6
 
-] [7
+]
+<img/1.png, id=98, 433.62pt x 227.34938pt>
+File: img/1.png Graphic file (type png)
+<use img/1.png>
+Package pdftex.def Info: img/1.png  used on input line 107.
+(pdftex.def)             Requested size: 185.9038pt x 97.46843pt.
+<img/2.png, id=100, 487.06969pt x 283.0575pt>
+File: img/2.png Graphic file (type png)
+<use img/2.png>
+Package pdftex.def Info: img/2.png  used on input line 107.
+(pdftex.def)             Requested size: 167.7122pt x 97.46843pt.
+ [7
 
-] [8
+ <./img/1.png> <./img/2.png>]
+<img/3.png, id=109, 557.83406pt x 649.67719pt>
+File: img/3.png Graphic file (type png)
+<use img/3.png>
+Package pdftex.def Info: img/3.png  used on input line 127.
+(pdftex.def)             Requested size: 142.26707pt x 165.69707pt.
+ [8
 
-] [9
+ <./img/3.png>]
+<img/4.png, id=117, 555.57562pt x 197.23688pt>
+File: img/4.png Graphic file (type png)
+<use img/4.png>
+Package pdftex.def Info: img/4.png  used on input line 137.
+(pdftex.def)             Requested size: 205.9158pt x 73.10289pt.
+<img/5.png, id=118, 577.40718pt x 334.24875pt>
+File: img/5.png Graphic file (type png)
+<use img/5.png>
+Package pdftex.def Info: img/5.png  used on input line 137.
+(pdftex.def)             Requested size: 126.28108pt x 73.10143pt.
+<img/6.png, id=119, 593.21625pt x 472.01344pt>
+File: img/6.png Graphic file (type png)
+<use img/6.png>
+Package pdftex.def Info: img/6.png  used on input line 137.
+(pdftex.def)             Requested size: 91.87515pt x 73.1037pt.
+<img/7.png, id=120, 719.68875pt x 344.03531pt>
+File: img/7.png Graphic file (type png)
+<use img/7.png>
+Package pdftex.def Info: img/7.png  used on input line 137.
+(pdftex.def)             Requested size: 152.9181pt x 73.09996pt.
 
-] [10
+[9
+
+ <./img/4.png> <./img/5.png> <./img/6.png> <./img/7.png>]
+<img/8.png, id=130, 1667.47969pt x 712.91344pt>
+File: img/8.png Graphic file (type png)
+<use img/8.png>
+Package pdftex.def Info: img/8.png  used on input line 145.
+(pdftex.def)             Requested size: 353.36153pt x 151.076pt.
+ [10
+
+ <./img/8.png>]
+<img/9.png, id=137, 789.70032pt x 588.69937pt>
+File: img/9.png Graphic file (type png)
+<use img/9.png>
+Package pdftex.def Info: img/9.png  used on input line 161.
+(pdftex.def)             Requested size: 215.74036pt x 160.82626pt.
+
+[11
+
+ <./img/9.png>]
+<img/19.png, id=144, 1019.81pt x 541.02126pt>
+File: img/19.png Graphic file (type png)
+<use img/19.png>
+Package pdftex.def Info: img/19.png  used on input line 179.
+(pdftex.def)             Requested size: 251.34032pt x 133.33974pt.
+ [12
+
+ <./img/19.png (PNG copy)>]
+<img/16.png, id=150, 1861.95625pt x 1039.885pt>
+File: img/16.png Graphic file (type png)
+<use img/16.png>
+Package pdftex.def Info: img/16.png  used on input line 187.
+(pdftex.def)             Requested size: 208.00327pt x 116.16484pt.
+<img/17.png, id=151, 1852.9225pt x 1036.87375pt>
+File: img/17.png Graphic file (type png)
+<use img/17.png>
+Package pdftex.def Info: img/17.png  used on input line 187.
+(pdftex.def)             Requested size: 208.00327pt x 116.3822pt.
+ [13
+
+ <./img/16.png (PNG copy)> <./img/17.png (PNG copy)>]
+<img/18.png, id=158, 983.675pt x 505.89pt>
+File: img/18.png Graphic file (type png)
+<use img/18.png>
+Package pdftex.def Info: img/18.png  used on input line 204.
+(pdftex.def)             Requested size: 238.34053pt x 122.57396pt.
+ [14
+
+ <./img/18.png (PNG copy)>]
+<img/10.png, id=164, 1205.2528pt x 728.7225pt>
+File: img/10.png Graphic file (type png)
+<use img/10.png>
+Package pdftex.def Info: img/10.png  used on input line 221.
+(pdftex.def)             Requested size: 251.34032pt x 151.95766pt.
+ [15
+
+ <./img/10.png>]
+<img/11.png, id=172, 433.62pt x 277.035pt>
+File: img/11.png Graphic file (type png)
+<use img/11.png>
+Package pdftex.def Info: img/11.png  used on input line 230.
+(pdftex.def)             Requested size: 134.3348pt x 85.825pt.
+<img/12.png, id=173, 514.92375pt x 395.97937pt>
+File: img/12.png Graphic file (type png)
+<use img/12.png>
+Package pdftex.def Info: img/12.png  used on input line 230.
+(pdftex.def)             Requested size: 134.33272pt x 103.30264pt.
+<img/13.png, id=174, 776.9025pt x 462.22687pt>
+File: img/13.png Graphic file (type png)
+<use img/13.png>
+Package pdftex.def Info: img/13.png  used on input line 230.
+(pdftex.def)             Requested size: 134.33589pt x 79.92465pt.
+
+[16
+
+ <./img/11.png> <./img/12.png> <./img/13.png>]
+<img/15.png, id=183, 1315.91624pt x 529.22719pt>
+File: img/15.png Graphic file (type png)
+<use img/15.png>
+Package pdftex.def Info: img/15.png  used on input line 245.
+(pdftex.def)             Requested size: 268.67117pt x 108.04813pt.
+ [17
+
+ <./img/15.png>] [18
+
+]
+[19
+
+] [20
 
  <C:/Users/krzys/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamericonartic
-le.pdf>] [11
+le.pdf>] [21
 
-] [12
+] [22
 
 ]
 \tf@nav=\write6
@@ -1083,41 +1208,52 @@ le.pdf>] [11
 \tf@snm=\write8
 \openout8 = `Azure_AI_Module_2.snm'.
 
-
-(Azure_AI_Module_2.aux)
+ (Azure_AI_Module_2.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
-Package rerunfilecheck Info: File `Azure_AI_Module_2.out' has not changed.
-(rerunfilecheck)             Checksum: B927A20C915555F547903D51F207F58A;634.
+
+
+Package rerunfilecheck Warning: File `Azure_AI_Module_2.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `Azure_AI_Module_2.out':
+(rerunfilecheck)             Before: B927A20C915555F547903D51F207F58A;634
+(rerunfilecheck)             After:  DA089B96337AE5C12CB254418EEB572D;783.
  ) 
 Here is how much of TeX's memory you used:
- 23462 strings out of 467871
- 459370 string characters out of 5418375
- 838487 words of memory out of 5000000
- 51795 multiletter control sequences out of 15000+600000
- 649563 words of font info for 92 fonts, out of 8000000 for 9000
+ 23626 strings out of 467871
+ 462031 string characters out of 5418375
+ 838519 words of memory out of 5000000
+ 51935 multiletter control sequences out of 15000+600000
+ 651463 words of font info for 95 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,11n,123p,411b,507s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,11n,123p,411b,603s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx
 2488.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\ecss1200.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
 /dpi600\ecsx1728.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
 pen/ec/dpi600\ectt1000.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour
-/jknappen/ec/dpi600\ecss1000.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\ecsi1000.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fon
-ts/pk/ljfour/jknappen/ec/dpi600\ecsx1095.pk> <C:\Users\krzys\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0600.pk> <C:\Users\krzys\AppData\Loca
-l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0800.pk> <C:\Users\krzys\AppDat
-a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1440.pk> <C:\Users\krzys\
-AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1095.pk> <C:\Users\
-krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1728.pk><C:/U
-sers/krzys/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.
-pfb>
-Output written on Azure_AI_Module_2.pdf (12 pages, 149667 bytes).
+/jknappen/ec/dpi600\ecsx1000.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/
+ljfour/jknappen/ec/dpi600\ecsi1095.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fon
+ts/pk/ljfour/jknappen/ec/dpi600\ectt1095.pk> <C:\Users\krzys\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1000.pk> <C:\Users\krzys\AppData\Loca
+l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsi1000.pk> <C:\Users\krzys\AppDat
+a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecsx1095.pk> <C:\Users\krzys\
+AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0600.pk> <C:\Users\
+krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss0800.pk> <C:\
+Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1440.pk
+> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecss1
+095.pk> <C:\Users\krzys\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600
+\ecss1728.pk><C:/Users/krzys/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
+msfonts/cm/cmmi10.pfb><C:/Users/krzys/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/amsfonts/cm/cmsy10.pfb><C:/Users/krzys/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on Azure_AI_Module_2.pdf (22 pages, 1277447 bytes).
 PDF statistics:
- 526 PDF objects out of 1000 (max. 8388607)
- 35 named destinations out of 1000 (max. 500000)
- 127 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 800 PDF objects out of 1000 (max. 8388607)
+ 56 named destinations out of 1000 (max. 500000)
+ 217 words of extra memory for PDF output out of 10000 (max. 10000000)
 

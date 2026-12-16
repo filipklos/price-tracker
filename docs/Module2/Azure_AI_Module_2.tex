@@ -88,40 +88,179 @@
 \end{frame}
 \section{Implementation}
 \begin{frame}{Building a simple solution}
-\begin{itemize}
-\item \textbf{Environment:} created a resource group and a Translator resource in the Azure portal; obtained the key, endpoint, and region.
-\item \textbf{Configuration:} the credentials are stored in backend environment variables rather than in the source code.
-\item \textbf{Backend:} exposes an endpoint that accepts the text and target language, forwards the request to Azure Translator with the key and region in the request headers, and returns the translation.
-\item \textbf{Frontend:} a form with a text field and a language selector; it calls the backend and shows the translated text.
-\item \textbf{Representative input:} ``Good morning, how can I help you?'' translated from English into the chosen target language.
-\item \textbf{Output:} the translated sentence returned by the service and displayed in the UI (see next slide).
-\end{itemize}
+	\begin{itemize}
+		\item \textbf{Environment:} a Translator resource (\texttt{translatorsupermega}) created in the Azure portal, Sweden Central region, Free F0 tier; the key, endpoint, and region were taken from the \emph{Keys and Endpoint} page.
+		\item \textbf{Backend (ASP.NET Core, C\#):} a \texttt{POST /api/translate} controller validates the request (text and target language are required) and calls the Azure Translator \texttt{/translate} endpoint through an \texttt{HttpClient}-based service.
+		\item \textbf{Frontend (plain HTML + CSS + JS):} source and target language selectors, a swap button, a text area with a character counter, and a ``Translate'' button; it talks only to our backend.
+		\item \textbf{Monitoring:} an Azure Monitor alert rule on the \emph{Total Calls} metric, with an e-mail notification.
+		\item \textbf{Representative input:} ``jajko'' (Polish) $\rightarrow$ English; ``siema jestem dorian'' $\rightarrow$ English.
+		\item \textbf{Output:} ``egg'' and ``Hi, I'm Dorian'', returned by the service and displayed in the UI (shown in the following slides).
+	\end{itemize}
 \end{frame}
-\begin{frame}{Evidence and demonstration}
-\begin{itemize}
-\item Insert actual screenshots, a short workflow, or demonstration results.
-\item Explain the important parameters and design choices.
-\item Describe encountered errors or unexpected behavior.
-\item Explain the approach used to validate the results.
-\end{itemize}
+\begin{frame}{Step 1: creating the Translator resource}
+	\centering
+	\includegraphics[height=0.40\textheight]{img/1.png}\hfill
+	\includegraphics[height=0.40\textheight]{img/2.png}
+	
+	\vspace{0.3cm}
+	\small Azure portal: search for \emph{Translators} and choose \emph{Create} in the Microsoft Foundry | Translator view.
+\end{frame}
+\begin{frame}{Step 2: resource configuration}
+	\begin{columns}[T]
+		\begin{column}{0.42\textwidth}
+			\centering
+			\includegraphics[height=0.68\textheight]{img/3.png}
+		\end{column}
+		\begin{column}{0.56\textwidth}
+			\small
+			\begin{itemize}
+				\item \textbf{Subscription:} Azure for Students.
+				\item \textbf{Resource group:} \texttt{Translator} (new).
+				\item \textbf{Region:} Sweden Central.
+				\item \textbf{Name:} \texttt{translatorsupermega}.
+				\item \textbf{Pricing tier:} Free F0 -- up to 2M characters translated per month; enough for a demo, and no cost risk.
+				\item \textbf{Network:} access from all networks, including the Internet, so the backend can reach the service.
+				\item \textbf{Identity:} none (authentication with a key).
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+\begin{frame}{Step 3: pricing tiers, networking, review}
+	\centering
+	\includegraphics[width=0.48\textwidth,height=0.30\textheight,keepaspectratio]{img/4.png}\hfill
+	\includegraphics[width=0.48\textwidth,height=0.30\textheight,keepaspectratio]{img/5.png}\\[0.15cm]
+	\includegraphics[width=0.48\textwidth,height=0.30\textheight,keepaspectratio]{img/6.png}\hfill
+	\includegraphics[width=0.48\textwidth,height=0.30\textheight,keepaspectratio]{img/7.png}
+	
+	\vspace{0.1cm}
+	\scriptsize Available tiers (F0, S1, Custom, Document) $\cdot$ network settings $\cdot$ summary before creation $\cdot$ deployment completed.
+\end{frame}
+\section{Evidence and testing}
+\begin{frame}{Evidence and demonstration: testing in the Azure portal}
+	\centering
+	\includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{img/8.png}
+	
+	\vspace{0.1cm}
+	\small The built-in \emph{Try it} panel: ``Witam zgormadzonych'' is translated into Spanish; the service auto-detected Polish (\texttt{pl}, score 1).
+\end{frame}
+\begin{frame}{Keys and endpoint}
+	\begin{columns}[T]
+		\begin{column}{0.5\textwidth}
+			\centering
+			\includegraphics[height=0.66\textheight]{img/9.png}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\small
+			\begin{itemize}
+				\item Two keys are provided, so one can be regenerated without downtime.
+				\item The backend needs: \textbf{key}, \textbf{region} (\texttt{swedencentral}) and the \textbf{text translation endpoint} (\texttt{api.cognitive.\allowbreak microsofttranslator.\allowbreak com}).
+				\item The keys are secrets: they are used only by the backend and never exposed in the frontend code.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+\begin{frame}{Backend: ASP.NET Core controller}
+	\begin{columns}[T]
+		\begin{column}{0.58\textwidth}
+			\centering
+			\includegraphics[width=\textwidth,keepaspectratio]{img/19.png}
+		\end{column}
+		\begin{column}{0.40\textwidth}
+			\small
+			\begin{itemize}
+				\item \texttt{TranslateRequest}: \texttt{Text}, optional \texttt{From}, and \texttt{To}.
+				\item \texttt{TranslateResponse}: the original text, the translated text and the target language.
+				\item Missing \texttt{text} or \texttt{to} gives \texttt{400 Bad Request}.
+				\item The controller delegates to \texttt{TranslatorService}, which calls Azure.
+				\item If \texttt{From} is empty, the source language is auto-detected.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+\begin{frame}{Frontend and end-to-end demonstration}
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/16.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/17.png}
+	
+	\vspace{0.2cm}
+	\small Polish $\rightarrow$ English: ``jajko'' $\rightarrow$ ``egg'' and ``siema jestem dorian'' $\rightarrow$ ``Hi, I'm Dorian'', also correctly handling colloquial wording.
+\end{frame}
+\begin{frame}{Validation: backend logs}
+	\begin{columns}[T]
+		\begin{column}{0.55\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{img/18.png}
+		\end{column}
+		\begin{column}{0.43\textwidth}
+			\small
+			\begin{itemize}
+				\item Each translation is one \texttt{POST} to \texttt{api.cognitive.\allowbreak microsofttranslator.\allowbreak com/translate}.
+				\item All requests returned \textbf{HTTP 200}.
+				\item Response time of the Azure call: roughly 0.3--0.55 s.
+				\item The results were also compared with the portal's \emph{Try it} output and checked by reading the translations.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+\begin{frame}{Monitoring: alert rule on the number of calls}
+	\begin{columns}[T]
+		\begin{column}{0.58\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{img/10.png}
+		\end{column}
+		\begin{column}{0.40\textwidth}
+			\small
+			\begin{itemize}
+				\item \textbf{Signal:} \emph{Total Calls} of the Translator resource.
+				\item \textbf{Condition:} total $>$ 1\,000\,000 calls; evaluated every 1 min over a 5 min window.
+				\item \textbf{Purpose:} early warning about unexpected or abusive usage, which protects the quota and the budget.
+				\item Cost of the rule: 0.10 USD per month.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}
+\begin{frame}{Monitoring: notification and rule details}
+	\centering
+	\includegraphics[width=0.31\textwidth,height=0.5\textheight,keepaspectratio]{img/11.png}\hfill
+	\includegraphics[width=0.31\textwidth,height=0.5\textheight,keepaspectratio]{img/12.png}\hfill
+	\includegraphics[width=0.31\textwidth,height=0.5\textheight,keepaspectratio]{img/13.png}
+	
+	\vspace{0.3cm}
+	\small Quick action group \texttt{send-email} (e-mail notification), rule name \emph{Send alert if calls go over 1M}, severity 3 -- Informational.
+\end{frame}
+\begin{frame}{Alert rule: result}
+	\begin{columns}[T]
+		\begin{column}{0.62\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{img/15.png}
+		\end{column}
+		\begin{column}{0.36\textwidth}
+			\small
+			\begin{itemize}
+				\item The rule is active; the \emph{Alerts} view of the resource shows 0 alerts in the last 24 hours.
+				\item This is expected: the demo traffic is far below the threshold.
+			\end{itemize}
+		\end{column}
+	\end{columns}
 \end{frame}
 \section{Results}
 \begin{frame}{Evaluation of the AI solution}
-\begin{itemize}
-\item Assess whether the solution addresses the selected challenge.
-\item Describe strengths and limitations observed in testing.
-\item Discuss possible risks, including output reliability.
-\item Propose a realistic improvement or extension.
-\end{itemize}
+	\begin{itemize}
+		\item \textbf{Goal achieved:} the full chain frontend $\rightarrow$ backend $\rightarrow$ Azure Translator works; test phrases were translated correctly, including a colloquial one.
+		\item \textbf{Strengths:} very quick to build, no model training, auto-detection of the source language, translations returned in about 0.3--0.55 s, free tier sufficient for the demo, and monitoring in place.
+		\item \textbf{Limitations:} requires an Internet connection, the free tier has a monthly quota (2M characters), and only short phrases were tested.
+		\item \textbf{Risks:} machine translation may be inaccurate for slang, idioms or specialised terms, so it should not be used for critical content without human review; the entered text is sent to a cloud service, so confidential data needs care.
+		\item \textbf{Improvements:} keep the key in Azure Key Vault, host the backend and frontend on Azure (e.g.\ App Service), add language auto-detection in the UI, translation history, and document translation.
+	\end{itemize}
 \end{frame}
 \section{Conclusions and sources}
 \begin{frame}{Conclusions}
-\begin{enumerate}
-\item Summarize the most important findings or project results.
-\item Explain how the selected Azure services supported the work.
-\item Discuss practical limitations and lessons learned.
-\item Recommend feasible next steps.
-\end{enumerate}
+	\begin{enumerate}
+		\item We built a working AI translator made of a frontend (HTML, CSS, JS), a backend (ASP.NET Core, C\#), and an Azure AI Translator resource.
+		\item Azure AI Translator provided the whole translation capability through a simple REST API: the resource was created in a few steps, and no model had to be trained or hosted.
+		\item Limitations: dependence on the Internet and the quota, and translation quality that should be reviewed for important texts. We learned to keep keys on the backend and to monitor usage.
+		\item Next steps: store the key in Azure Key Vault, deploy the application to Azure, and extend it with history and document translation.
+	\end{enumerate}
 \end{frame}
 \begin{frame}{References and resources}
 \small
@@ -129,7 +268,8 @@
 \bibitem{azure} Microsoft Learn, \emph{Microsoft Azure documentation}, \url{https://learn.microsoft.com/en-us/azure/}.
 \bibitem{ai} Microsoft Learn, \emph{Azure AI services documentation}, \url{https://learn.microsoft.com/en-us/azure/ai-services/}.
 \bibitem{translator} Microsoft Learn, \emph{Azure AI Translator documentation}, \url{https://learn.microsoft.com/en-us/azure/ai-services/translator/}.
-\bibitem{other} Add any other sources actually used in the presentation and project.
+\bibitem{asp_net_core} Microsoft Learn, \emph{Overview of ASP.NET Core},
+\url{https://learn.microsoft.com/en-us/aspnet/core/overview?view=aspnetcore-11.0}
 \end{thebibliography}
 \end{frame}
 \begin{frame}{Questions and discussion}
